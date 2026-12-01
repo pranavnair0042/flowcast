@@ -1,0 +1,174 @@
+{
+  "version": "1.0",
+  "trained_at": "2026-12-01T05:17:15.496352",
+  "train_window": [
+    "2025-01-08 02:30:00",
+    "2025-04-18 19:30:00"
+  ],
+  "test_window": [
+    "2025-05-10 10:00:00",
+    "2025-05-31 23:30:00"
+  ],
+  "n_features": 64,
+  "feature_cols": [
+    "traffic_volume_lag1",
+    "traffic_volume_lag2",
+    "traffic_volume_lag48",
+    "traffic_volume_roll4_mean",
+    "traffic_volume_roll4_std",
+    "traffic_volume_roll8_mean",
+    "traffic_volume_roll8_std",
+    "avg_speed_lag1",
+    "avg_speed_lag2",
+    "avg_speed_lag48",
+    "avg_speed_roll4_mean",
+    "avg_speed_roll4_std",
+    "avg_speed_roll8_mean",
+    "avg_speed_roll8_std",
+    "travel_time_lag1",
+    "travel_time_lag2",
+    "travel_time_lag48",
+    "travel_time_roll4_mean",
+    "travel_time_roll8_mean",
+    "vc_ratio_lag1",
+    "capacity_headroom_lag1",
+    "spatial_spillback_vol",
+    "temperature",
+    "rainfall",
+    "signal_timing",
+    "road_capacity",
+    "congestion_lag1",
+    "congestion_lag48",
+    "accident_roll48_sum",
+    "vc_lag1",
+    "vc_lag2",
+    "vc_lag48",
+    "vc_lag336",
+    "vc_roll4_mean",
+    "vc_roll8_mean",
+    "vc_diff_1",
+    "signal_timing_lag1",
+    "slot_num",
+    "occupancy_lag1",
+    "occupancy_lag2",
+    "occupancy_lag48",
+    "occupancy_roll4_mean",
+    "occupancy_roll8_mean",
+    "visibility",
+    "share_2W",
+    "share_Car",
+    "share_LCV",
+    "share_HCV",
+    "slot_sin",
+    "slot_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_weekend",
+    "is_peak",
+    "is_rain",
+    "low_visibility",
+    "public_holiday",
+    "event_flag",
+    "roadwork_flag",
+    "holiday_x_peak",
+    "weather_Clear",
+    "weather_Cloudy",
+    "weather_Fog",
+    "weather_Rain"
+  ],
+  "scoreboard": [
+    {
+      "Target": "traffic_volume",
+      "Model": "NumPy_LinearReg_Scratch",
+      "RMSE": 86.184,
+      "MAE": 65.888,
+      "MAPE_%": 20.36,
+      "R2": 0.9101
+    },
+    {
+      "Target": "traffic_volume",
+      "Model": "Sklearn_LinearReg",
+      "RMSE": 71.547,
+      "MAE": 51.214,
+      "MAPE_%": 13.74,
+      "R2": 0.938
+    },
+    {
+      "Target": "traffic_volume",
+      "Model": "DecisionTree_Reg",
+      "RMSE": 66.772,
+      "MAE": 44.96,
+      "MAPE_%": 10.63,
+      "R2": 0.946
+    },
+    {
+      "Target": "traffic_volume",
+      "Model": "RandomForest_Reg",
+      "RMSE": 58.659,
+      "MAE": 39.697,
+      "MAPE_%": 9.36,
+      "R2": 0.9583
+    },
+    {
+      "Target": "traffic_volume",
+      "Model": "XGBoost_Reg",
+      "RMSE": 56.044,
+      "MAE": 38.226,
+      "MAPE_%": 9.05,
+      "R2": 0.962
+    },
+    {
+      "Target": "travel_time",
+      "Model": "XGBoost_Reg",
+      "RMSE": 1.061,
+      "MAE": 0.434,
+      "MAPE_%": 9.26,
+      "R2": 0.8347
+    },
+    {
+      "Target": "congestion_level",
+      "Model": "DecisionTree_Clf",
+      "Macro_F1": 0.7478
+    },
+    {
+      "Target": "congestion_level",
+      "Model": "RandomForest_Clf",
+      "Macro_F1": 0.7573
+    },
+    {
+      "Target": "congestion_level",
+      "Model": "SVM_Linear_Clf",
+      "Macro_F1": 0.688
+    },
+    {
+      "Target": "congestion_level",
+      "Model": "XGBoost_Clf",
+      "Macro_F1": 0.7667
+    },
+    {
+      "Target": "congestion_level",
+      "Model": "XGBoost_Clf_Tuned",
+      "Macro_F1": 0.7669
+    },
+    {
+      "Target": "congestion_level",
+      "Model": "XGBoost_VC_Threshold_Tuned",
+      "Macro_F1": 0.7743
+    },
+    {
+      "Target": "accident_risk",
+      "Model": "RandomForest_Risk",
+      "ROC_AUC": 0.6074
+    },
+    {
+      "Target": "accident_risk",
+      "Model": "SVM_Linear_Risk",
+      "ROC_AUC": 0.6486
+    },
+    {
+      "Target": "accident_risk",
+      "Model": "XGBoost_Risk",
+      "ROC_AUC": 0.6165
+    }
+  ]
+}
